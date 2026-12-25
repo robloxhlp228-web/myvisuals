@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyVisuals — Новые визуалы для Minecraft 26.3</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body {
+    background: radial-gradient(circle at 20% 20%, #1a152e 0%, #0b0c12 55%, #07080c 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    user-select: none;
+  }
+  .container {
+    max-width: 1120px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 48px;
+    align-items: center;
+    z-index: 2;
+  }
+  @media (max-width: 880px) { .container { grid-template-columns: 1fr; text-align: center; } }
+
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(123, 97, 255, 0.16);
+    border: 1px solid rgba(123, 97, 255, 0.45);
+    color: #bfb3ff;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: 44px;
+    line-height: 1.15;
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(90deg, #ffffff 0%, #c8baff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .desc {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #b4b9cf;
+    margin-bottom: 24px;
+  }
+  .desc span { color: #fff; font-weight: 600; }
+
+  .features-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  @media (max-width: 880px) { .features-tags { justify-content: center; } }
+  .tag {
+    background: #141622;
+    border: 1px solid #26293d;
+    padding: 7px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #d6daec;
+  }
+  .tag b { color: #7b61ff; }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  @media (max-width: 880px) { .btn-row { justify-content: center; } }
+
+  .buy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #7b61ff 0%, #5b3df5 100%);
+    border: none;
+    border-radius: 22px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(123, 97, 255, 0.4);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    text-decoration: none;
+  }
+  .buy-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 14px 40px rgba(123, 97, 255, 0.65);
+  }
+  .free-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #d6daec;
+    background: #161926;
+    border: 1px solid #323752;
+    border-radius: 22px;
+    cursor: pointer;
+    transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    text-decoration: none;
+  }
+  .free-btn:hover {
+    transform: scale(1.05);
+    border-color: #7b61ff;
+    color: #fff;
+  }
+
+  .ai-note {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #6c728a;
+  }
+
+  .menu-stage { perspective: 1000px; display: flex; justify-content: center; }
+  .mock-gui {
+    width: 100%;
+    max-width: 470px;
+    background: rgba(17, 18, 26, 0.94);
+    border: 1px solid #2a2e45;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(123, 97, 255, 0.15);
+    transition: transform 0.12s ease-out;
+    transform-style: preserve-3d;
+  }
+  .gui-top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 12px; border-bottom: 1px solid #222536; margin-bottom: 14px;
+  }
+  .gui-title { font-weight: 700; font-size: 15px; }
+  .gui-hud-btn {
+    background: #1e2130; border: 1px solid #7b61ff; color: #bfb3ff;
+    padding: 4px 10px; border-radius: 8px; font-size: 12px;
+  }
+  .gui-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gui-card {
+    background: #171924; border: 1px solid #26293b; border-radius: 10px;
+    padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px;
+  }
+  .switch {
+    width: 28px; height: 15px; background: #7b61ff; border-radius: 99px; position: relative;
+  }
+  .switch::after {
+    content: ""; position: absolute; width: 11px; height: 11px; background: #fff;
+    border-radius: 50%; top: 2px; right: 2px;
+  }
+  .switch.off { background: #2a2d3d; }
+  .switch.off::after { right: auto; left: 2px; }
+
+  .jump-circle {
+    position: fixed;
+    pointer-events: none;
+    border: 2px solid #7b61ff;
+    box-shadow: 0 0 18px rgba(123, 97, 255, 0.7), inset 0 0 12px rgba(123, 97, 255, 0.35);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0.1);
+    width: 140px;
+    height: 140px;
+    opacity: 0.95;
+    animation: jumpExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    z-index: 9999;
+  }
+  @keyframes jumpExpand {
+    to { transform: translate(-50%, -50%) scale(1.45); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div>
+      <div class="badge">Minecraft 26.3 • Fabric Visuals</div>
+      <h1>Новые визуалы «MyVisuals» с 16 функциями</h1>
+      <p class="desc">
+        Плавные анимации, настраиваемые <span>TargetESP</span> (6 форм + своя рисовалка),
+        эффектные <span>KillEffect</span> при убийстве, <span>ChinaHat</span>, <span>JumpCircle</span>,
+        падающие звёзды и удобные HUD-панели с гибкой оптимизацией.
+      </p>
+
+      <div class="features-tags">
+        <div class="tag"><b>TargetESP</b> + рассыпание при крите</div>
+        <div class="tag"><b>KillEffect</b> (молния, крылья, салют)</div>
+        <div class="tag"><b>ChinaHat</b> и <b>JumpCircle</b></div>
+        <div class="tag"><b>Armor & Weapon HUD</b> + чары</div>
+        <div class="tag"><b>Fullbright</b> + <b>Конфиги</b></div>
+      </div>
+
+      <div class="btn-row">
+        <a href="checkout.html" class="buy-btn">
+          Купить навсегда — 30 ₽
+        </a>
+        <a href="MyVisuals-Trial-26.3.jar" download="MyVisuals-Trial-26.3.jar" class="free-btn">
+          Попробовать бесплатно
+        </a>
+      </div>
+
+      <div class="ai-note">
+        Визуалы написаны с помощью Gemini ИИ наподобие Pulse Visuals
+      </div>
+    </div>
+
+    <div class="menu-stage">
+      <div class="mock-gui" id="mockGui">
+        <div class="gui-top">
+          <span class="gui-title">MyVisuals 26.3</span>
+          <span class="gui-hud-btn">Позиции HUD</span>
+        </div>
+        <div class="gui-grid">
+          <div class="gui-card"><span>v TargetESP</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> KillEffect</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> ChinaHat</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> JumpCircle</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> FallingStars</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> Lanterns</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> Trail (Спина)</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> Fullbright</span><div class="switch off"></div></div>
+          <div class="gui-card"><span>> ArmorHUD</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> WeaponHUD</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> PotionsHUD</span><div class="switch"></div></div>
+          <div class="gui-card"><span>> ArrayList</span><div class="switch"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const gui = document.getElementById('mockGui');
+    document.addEventListener('mousemove', (e) => {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const rx = ((e.clientY - cy) / cy) * -8;
+      const ry = ((e.clientX - cx) / cx) * 10;
+      gui.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+
+    document.addEventListener('mousedown', (e) => {
+      const circle = document.createElement('div');
+      circle.className = 'jump-circle';
+      circle.style.left = e.clientX + 'px';
+      circle.style.top = e.clientY + 'px';
+      document.body.appendChild(circle);
+      setTimeout(() => circle.remove(), 750);
+    });
+  </script>
+</body>
+</html>
