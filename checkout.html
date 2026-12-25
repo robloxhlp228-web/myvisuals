@@ -168,16 +168,17 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const hasDiscount = params.get('discount') === '10' || localStorage.getItem('myvisuals_discount') === '10';
+    const discVal = parseInt(params.get('discount') || localStorage.getItem('myvisuals_discount') || '0');
 
-    if (hasDiscount) {
-      document.getElementById('finalPrice').innerHTML = '<span class="old-price">30 ₽</span>20 ₽';
+    if (discVal > 0) {
+      const finalRub = Math.max(1, 30 - discVal);
+      document.getElementById('finalPrice').innerHTML = `<span class="old-price">30 ₽</span>${finalRub} ₽`;
       document.getElementById('finalPrice').style.color = '#10b981';
-      document.getElementById('orderMeta').innerText = '🎁 Новогодняя скидка -10 ₽ применена!';
+      document.getElementById('orderMeta').innerText = `🎁 Новогодняя скидка -${discVal} ₽ применена!`;
       document.getElementById('orderMeta').style.color = '#10b981';
-      document.getElementById('payBtn').innerText = 'Перейти к оплате — 20 ₽';
-      document.getElementById('payAmountText').innerText = '20 ₽';
-      document.getElementById('doneBtn').innerText = 'Я оплатил 20 ₽';
+      document.getElementById('payBtn').innerText = `Перейти к оплате — ${finalRub} ₽`;
+      document.getElementById('payAmountText').innerText = `${finalRub} ₽`;
+      document.getElementById('doneBtn').innerText = `Я оплатил ${finalRub} ₽`;
     }
 
     function showRequisites() {

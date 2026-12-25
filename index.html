@@ -15,15 +15,86 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 50px 20px 90px;
+    padding: 75px 20px 90px;
     user-select: none;
   }
-  #snowCanvas {
+  #snowCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+
+  .top-hud {
     position: fixed;
-    inset: 0;
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
     pointer-events: none;
-    z-index: 50;
   }
+  .shovel-btn {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(20, 22, 34, 0.92);
+    border: 1px solid #323752;
+    padding: 8px 14px;
+    border-radius: 14px;
+    color: #d6daec;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .shovel-btn:hover { transform: scale(1.05); border-color: #7b61ff; }
+  .shovel-btn.active { border-color: #38bdf8; background: rgba(24, 38, 58, 0.95); color: #fff; box-shadow: 0 0 18px rgba(56, 189, 248, 0.4); }
+
+  .promo-box {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(20, 22, 34, 0.92);
+    border: 1px solid #323752;
+    padding: 6px 10px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  }
+  .promo-input {
+    background: #11131d;
+    border: 1px solid #2a2e45;
+    border-radius: 9px;
+    padding: 6px 10px;
+    color: #fff;
+    font-size: 13px;
+    width: 145px;
+    outline: none;
+    user-select: text;
+  }
+  .promo-input:focus { border-color: #7b61ff; }
+  .promo-btn {
+    background: linear-gradient(135deg, #7b61ff, #5b3df5);
+    border: none;
+    border-radius: 9px;
+    padding: 6px 12px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #physicsShovel {
+    position: fixed;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+    transform-origin: 20% 80%;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6));
+  }
+
   .container {
     max-width: 1120px;
     width: 100%;
@@ -55,20 +126,10 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  .desc {
-    font-size: 17px;
-    line-height: 1.6;
-    color: #b4b9cf;
-    margin-bottom: 24px;
-  }
+  .desc { font-size: 17px; line-height: 1.6; color: #b4b9cf; margin-bottom: 24px; }
   .desc span { color: #fff; font-weight: 600; }
 
-  .features-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 30px;
-  }
+  .features-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
   @media (max-width: 880px) { .features-tags { justify-content: center; } }
   .tag {
     background: #141622;
@@ -79,17 +140,9 @@
     color: #d6daec;
   }
   .tag b { color: #7b61ff; }
-
-  .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: center;
-    margin-top: 14px;
-  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 14px; }
   @media (max-width: 880px) { .btn-row { justify-content: center; } }
 
-  /* Кнопка покупки с шапкой внутри, чтобы увеличивались вместе */
   .buy-btn {
     position: relative;
     display: inline-flex;
@@ -108,29 +161,13 @@
     text-decoration: none;
     overflow: visible;
   }
-  .buy-btn:hover {
-    transform: scale(1.08);
-    box-shadow: 0 14px 40px rgba(123, 97, 255, 0.65);
-  }
+  .buy-btn:hover { transform: scale(1.08); box-shadow: 0 14px 40px rgba(123, 97, 255, 0.65); }
   .santa-hat {
-    position: absolute;
-    top: -21px;
-    left: -15px;
-    width: 44px;
-    height: 44px;
-    transform: rotate(-24deg);
-    pointer-events: none;
-    z-index: 15;
+    position: absolute; top: -21px; left: -15px; width: 44px; height: 44px;
+    transform: rotate(-24deg); pointer-events: none; z-index: 15;
     filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45));
   }
-  .btn-gift {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    margin-left: 2px;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
-  }
+  .btn-gift { display: inline-flex; font-size: 15px; margin-left: 2px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35)); }
 
   .free-btn {
     position: relative;
@@ -148,20 +185,12 @@
     transition: transform 0.22s ease, border-color 0.22s ease, color 0.22s ease;
     text-decoration: none;
   }
-  .free-btn:hover {
-    transform: scale(1.05);
-    border-color: #7b61ff;
-    color: #fff;
-  }
-  .ai-note {
-    margin-top: 16px;
-    font-size: 12px;
-    color: #6c728a;
-  }
+  .free-btn:hover { transform: scale(1.05); border-color: #7b61ff; color: #fff; }
+  .ai-note { margin-top: 16px; font-size: 12px; color: #6c728a; }
+
   .menu-stage { perspective: 1000px; display: flex; justify-content: center; margin-top: 22px; }
   .mock-gui {
-    width: 100%;
-    max-width: 470px;
+    width: 100%; max-width: 470px;
     background: rgba(17, 18, 26, 0.95);
     border: 1px solid #2a2e45;
     border-radius: 18px;
@@ -172,30 +201,17 @@
     position: relative;
   }
 
-  /* Ряд подарков на самом потолке менюшки */
   .roof-gifts {
-    position: absolute;
-    top: -24px;
-    left: 24px;
-    right: 24px;
-    display: flex;
-    justify-content: space-around;
-    align-items: flex-end;
-    pointer-events: none;
-    z-index: 20;
+    position: absolute; top: -24px; left: 24px; right: 24px;
+    display: flex; justify-content: space-around; align-items: flex-end;
+    pointer-events: none; z-index: 20;
   }
   .roof-gift {
-    pointer-events: auto;
-    width: 24px;
-    height: 22px;
-    border-radius: 5px;
-    position: relative;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    pointer-events: auto; width: 24px; height: 22px; border-radius: 5px;
+    position: relative; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   .roof-gift:hover { transform: translateY(-4px) scale(1.18); }
-  /* Ленточки на коробке */
   .roof-gift::before {
     content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px;
     transform: translateX(-50%); background: rgba(255,255,255,0.9);
@@ -204,24 +220,10 @@
     content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 4px;
     transform: translateY(-50%); background: rgba(255,255,255,0.9);
   }
-  /* Бантик сбоку (слева на углу коробки) */
-  .side-bow {
-    position: absolute;
-    top: 2px;
-    left: -7px;
-    width: 10px;
-    height: 14px;
-    transform: rotate(-18deg);
-    pointer-events: none;
-  }
+  .side-bow { position: absolute; top: 2px; left: -7px; width: 10px; height: 14px; transform: rotate(-18deg); pointer-events: none; }
   .side-bow::before, .side-bow::after {
-    content: "";
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    border: 2px solid #ffffff;
-    border-radius: 50% 50% 0 50%;
-    background: rgba(255,255,255,0.3);
+    content: ""; position: absolute; width: 7px; height: 7px;
+    border: 2px solid #ffffff; border-radius: 50% 50% 0 50%; background: rgba(255,255,255,0.3);
   }
   .side-bow::before { top: 0; left: 0; transform: rotate(-20deg); }
   .side-bow::after { bottom: 0; left: 0; transform: rotate(-110deg); }
@@ -233,61 +235,56 @@
   .g-purple { background: linear-gradient(135deg, #a855f7, #7e22ce); }
   .roof-gift.opened { opacity: 0.3; transform: scale(0.8); pointer-events: none; }
 
-  .gui-top {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 12px; border-bottom: 1px solid #222536; margin-bottom: 14px;
-  }
+  .gui-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #222536; margin-bottom: 14px; }
   .gui-title { font-weight: 700; font-size: 15px; }
-  .gui-hud-btn {
-    background: #1e2130; border: 1px solid #7b61ff; color: #bfb3ff;
-    padding: 4px 10px; border-radius: 8px; font-size: 12px;
-  }
+  .gui-hud-btn { background: #1e2130; border: 1px solid #7b61ff; color: #bfb3ff; padding: 4px 10px; border-radius: 8px; font-size: 12px; }
   .gui-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .gui-card {
-    background: #171924; border: 1px solid #26293b; border-radius: 10px;
-    padding: 10px 12px; display: flex; justify-content: space-between; align-items: center;
-    font-size: 13px;
-  }
-  .switch {
-    width: 28px; height: 15px; background: #7b61ff; border-radius: 99px; position: relative; flex-shrink: 0;
-  }
-  .switch::after {
-    content: ""; position: absolute; width: 11px; height: 11px; background: #fff;
-    border-radius: 50%; top: 2px; right: 2px;
-  }
+  .gui-card { background: #171924; border: 1px solid #26293b; border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .switch { width: 28px; height: 15px; background: #7b61ff; border-radius: 99px; position: relative; flex-shrink: 0; }
+  .switch::after { content: ""; position: absolute; width: 11px; height: 11px; background: #fff; border-radius: 50%; top: 2px; right: 2px; }
   .switch.off { background: #2a2d3d; }
   .switch.off::after { right: auto; left: 2px; }
 
+  .wheel-modal {
+    position: fixed; inset: 0; background: rgba(5, 6, 12, 0.84);
+    display: none; align-items: center; justify-content: center; z-index: 99999; padding: 20px;
+  }
+  .wheel-card {
+    background: #131520; border: 1px solid #2e334d; border-radius: 24px;
+    padding: 26px; max-width: 390px; width: 100%; text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(123, 97, 255, 0.25);
+    position: relative;
+  }
+  .wheel-wrap { position: relative; width: 260px; height: 260px; margin: 16px auto; }
+  .wheel-pointer {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent;
+    border-top: 22px solid #ff3b5c; z-index: 10; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+  }
+  #wheelCanvas { width: 260px; height: 260px; border-radius: 50%; border: 4px solid #2c314a; }
+  .spin-btn {
+    width: 100%; padding: 14px; border-radius: 16px; border: none;
+    background: linear-gradient(135deg, #7b61ff, #5b3df5); color: #fff;
+    font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  }
+  .spin-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .wheel-res { margin-top: 14px; font-size: 15px; font-weight: 700; color: #10b981; min-height: 22px; }
+
   .discount-toast {
-    position: fixed;
-    top: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-120px);
+    position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-160px);
     background: linear-gradient(135deg, #102a22 0%, #141928 100%);
-    border: 1px solid #10b981;
-    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.45);
-    color: #fff;
-    padding: 14px 24px;
-    border-radius: 16px;
-    font-size: 15px;
-    font-weight: 700;
-    z-index: 99999;
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    display: flex; align-items: center; gap: 10px;
+    border: 1px solid #10b981; box-shadow: 0 15px 40px rgba(16, 185, 129, 0.45);
+    color: #fff; padding: 12px 22px; border-radius: 16px; font-size: 14px; font-weight: 700;
+    z-index: 99998; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .discount-toast.show { transform: translateX(-50%) translateY(0); }
 
   .jump-circle {
-    position: fixed;
-    pointer-events: none;
-    border: 2px solid #7b61ff;
+    position: fixed; pointer-events: none; border: 2px solid #7b61ff;
     box-shadow: 0 0 18px rgba(123, 97, 255, 0.7), inset 0 0 12px rgba(123, 97, 255, 0.35);
-    border-radius: 50%;
-    transform: translate(-50%, -50%) scale(0.1);
-    width: 140px; height: 140px;
-    opacity: 0.95;
-    animation: jumpExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    z-index: 9998;
+    border-radius: 50%; transform: translate(-50%, -50%) scale(0.1);
+    width: 140px; height: 140px; opacity: 0.95;
+    animation: jumpExpand 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards; z-index: 9990;
   }
   @keyframes jumpExpand { to { transform: translate(-50%, -50%) scale(1.45); opacity: 0; } }
 </style>
@@ -295,10 +292,54 @@
 <body>
   <canvas id="snowCanvas"></canvas>
 
-  <div class="discount-toast" id="discountToast">
-    <span>🎁</span>
-    <span id="toastText">Выпала скидка -10 ₽! Итоговая цена: 20 ₽</span>
+  <svg id="physicsShovel" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <rect x="10" y="1" width="4" height="2" fill="#d8d8d8"/>
+    <rect x="9" y="2" width="5" height="3" fill="#ffffff"/>
+    <rect x="10" y="3" width="4" height="3" fill="#a8a8a8"/>
+    <rect x="8" y="5" width="2" height="2" fill="#8c6239"/>
+    <rect x="6" y="7" width="2" height="2" fill="#6b4423"/>
+    <rect x="4" y="9" width="2" height="2" fill="#8c6239"/>
+    <rect x="2" y="11" width="2" height="2" fill="#6b4423"/>
+    <rect x="1" y="13" width="2" height="2" fill="#4e3118"/>
+  </svg>
+
+  <div class="top-hud">
+    <button class="shovel-btn" id="shovelToggle" onclick="toggleShovel()">
+      <svg width="20" height="20" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="10" y="1" width="4" height="2" fill="#d8d8d8"/>
+        <rect x="9" y="2" width="5" height="3" fill="#ffffff"/>
+        <rect x="10" y="3" width="4" height="3" fill="#a8a8a8"/>
+        <rect x="8" y="5" width="2" height="2" fill="#8c6239"/>
+        <rect x="6" y="7" width="2" height="2" fill="#6b4423"/>
+        <rect x="4" y="9" width="2" height="2" fill="#8c6239"/>
+        <rect x="2" y="11" width="2" height="2" fill="#6b4423"/>
+        <rect x="1" y="13" width="2" height="2" fill="#4e3118"/>
+      </svg>
+      <span id="shovelLabel">Взять железную лопату</span>
+    </button>
+
+    <div class="promo-box">
+      <input type="text" id="promoInput" class="promo-input" placeholder="Введите промокод">
+      <button class="promo-btn" onclick="activatePromo()">Ввести</button>
+    </div>
   </div>
+
+  <div class="wheel-modal" id="wheelModal">
+    <div class="wheel-card">
+      <button onclick="closeWheel()" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#8c92ac;font-size:18px;cursor:pointer;">✕</button>
+      <h3 style="font-size:20px;margin-bottom:4px;">🎄 Новогоднее Колесо Фортуны</h3>
+      <p style="font-size:12px;color:#9ea4bd;">1 попытка на устройство • Испытай удачу!</p>
+      <div class="wheel-wrap">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="260" height="260"></canvas>
+      </div>
+      <button class="spin-btn" id="spinBtn" onclick="spinWheel()">Крутить колесо!</button>
+      <div class="wheel-res" id="wheelRes"></div>
+      <a id="freeFullDownload" href="myvisuals-1.0.0.jar" download="MyVisuals-FULL-26.3.jar" style="display:none;margin-top:12px;padding:12px;background:#10b981;color:#fff;border-radius:12px;text-decoration:none;font-weight:700;">⬇ Скачать FULL версию бесплатно!</a>
+    </div>
+  </div>
+
+  <div class="discount-toast" id="discountToast">🎁 Применена скидка!</div>
 
   <div class="container" id="mainContainer">
     <div>
@@ -319,7 +360,6 @@
       </div>
 
       <div class="btn-row">
-        <!-- Шапка внутри кнопки, чтобы увеличивалась вместе с ней -->
         <a href="checkout.html" class="buy-btn" id="buyBtn">
           <svg class="santa-hat" viewBox="0 0 64 64" fill="none">
             <path d="M12 46 C14 22, 34 10, 52 18 C44 26, 42 36, 46 46 Z" fill="#ff3b5c"/>
@@ -336,17 +376,16 @@
       </div>
 
       <div class="ai-note" id="aiNote">
-        Визуалы написаны с помощью Gemini ИИ наподобие Pulse Visuals • Потряси курсор, чтобы стряхнуть снег с меню!
+        Визуалы написаны с помощью Gemini ИИ наподобие Pulse Visuals • Возьми лопату слева сверху и выкинь снег в левую стену!
       </div>
     </div>
 
     <div class="menu-stage">
       <div class="mock-gui" id="mockGui">
-        <!-- Подарки прямо на потолке менюшки с бантиком сбоку -->
         <div class="roof-gifts">
           <div class="roof-gift g-red" onclick="openGift(this, false)"><span class="side-bow"></span></div>
           <div class="roof-gift g-blue" onclick="openGift(this, false)"><span class="side-bow"></span></div>
-          <div class="roof-gift g-green" title="Нажми!" onclick="openGift(this, true)"><span class="side-bow"></span></div>
+          <div class="roof-gift g-green" onclick="openGift(this, true)"><span class="side-bow"></span></div>
           <div class="roof-gift g-gold" onclick="openGift(this, false)"><span class="side-bow"></span></div>
           <div class="roof-gift g-purple" onclick="openGift(this, false)"><span class="side-bow"></span></div>
         </div>
@@ -377,8 +416,24 @@
     const buyBtn = document.getElementById('buyBtn');
     const freeBtn = document.getElementById('freeBtn');
 
-    if (localStorage.getItem('myvisuals_discount') === '10') {
-      document.getElementById('buyBtnText').innerText = 'Купить навсегда — 20 ₽ (-10₽)';
+    function applyDiscountUI() {
+      const disc = parseInt(localStorage.getItem('myvisuals_discount') || '0');
+      if (disc > 0) {
+        const finalPrice = Math.max(1, 30 - disc);
+        document.getElementById('buyBtnText').innerText = `Купить навсегда — ${finalPrice} ₽ (-${disc}₽)`;
+        document.getElementById('buyBtn').href = `checkout.html?discount=${disc}`;
+      }
+      if (localStorage.getItem('myvisuals_won_full') === '1') {
+        document.getElementById('freeFullDownload').style.display = 'block';
+      }
+    }
+    applyDiscountUI();
+
+    function showToast(msg) {
+      const t = document.getElementById('discountToast');
+      t.innerText = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 4500);
     }
 
     function openGift(el, isGreen) {
@@ -386,14 +441,158 @@
       const rect = el.getBoundingClientRect();
       spawnBurst(rect.left + 12, rect.top + 11, isGreen ? '#10b981' : '#ff6b8b', 30);
       if (isGreen) {
-        localStorage.setItem('myvisuals_discount', '10');
-        document.getElementById('buyBtnText').innerText = 'Купить навсегда — 20 ₽ (-10₽)';
-        const toast = document.getElementById('discountToast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 4500);
+        localStorage.setItem('myvisuals_gift_opened', '1');
+        const cur = parseInt(localStorage.getItem('myvisuals_discount') || '0');
+        if (10 > cur) localStorage.setItem('myvisuals_discount', '10');
+        applyDiscountUI();
+        showToast('🎁 Выпала скидка -10 ₽! Итоговая цена: 20 ₽');
       }
     }
 
+    const wheelSlices = [
+      { label: 'Скидка -15 ₽', color: '#ff3b5c', type: 'disc', val: 15 },
+      { label: 'Пусто', color: '#1f2336', type: 'none', val: 0 },
+      { label: 'Скидка -10 ₽', color: '#7b61ff', type: 'disc', val: 10 },
+      { label: 'FULL Бесплатно!', color: '#10b981', type: 'full', val: 0 },
+      { label: 'Скидка -5 ₽', color: '#3b82f6', type: 'disc', val: 5 },
+      { label: 'Скидка -1 ₽', color: '#f59e0b', type: 'disc', val: 1 }
+    ];
+    let currentWheelAngle = 0;
+
+    function drawWheel(angleRad) {
+      const wc = document.getElementById('wheelCanvas');
+      const wctx = wc.getContext('2d');
+      const cx = 130, cy = 130, r = 124;
+      const step = (Math.PI * 2) / wheelSlices.length;
+      wctx.clearRect(0, 0, 260, 260);
+
+      for (let i = 0; i < wheelSlices.length; i++) {
+        const start = angleRad + i * step;
+        const end = start + step;
+        wctx.beginPath();
+        wctx.moveTo(cx, cy);
+        wctx.arc(cx, cy, r, start, end);
+        wctx.closePath();
+        wctx.fillStyle = wheelSlices[i].color;
+        wctx.fill();
+        wctx.strokeStyle = '#11131d';
+        wctx.lineWidth = 2;
+        wctx.stroke();
+
+        wctx.save();
+        wctx.translate(cx, cy);
+        wctx.rotate(start + step / 2);
+        wctx.fillStyle = '#ffffff';
+        wctx.font = 'bold 12px Segoe UI, sans-serif';
+        wctx.textAlign = 'right';
+        wctx.fillText(wheelSlices[i].label, r - 12, 4);
+        wctx.restore();
+      }
+    }
+    drawWheel(0);
+
+    function activatePromo() {
+      const code = document.getElementById('promoInput').value.trim();
+      if (code.toLowerCase() !== 'newyear!') {
+        showToast('❌ Неверный промокод');
+        return;
+      }
+      document.getElementById('wheelModal').style.display = 'flex';
+      if (localStorage.getItem('myvisuals_wheel_spun') === '1') {
+        document.getElementById('spinBtn').disabled = true;
+        document.getElementById('spinBtn').innerText = 'Попытка уже использована';
+        document.getElementById('wheelRes').innerText = localStorage.getItem('myvisuals_wheel_result') || 'Вы уже крутили колесо!';
+      }
+    }
+
+    function closeWheel() {
+      document.getElementById('wheelModal').style.display = 'none';
+    }
+
+    function spinWheel() {
+      if (localStorage.getItem('myvisuals_wheel_spun') === '1') return;
+      const btn = document.getElementById('spinBtn');
+      btn.disabled = true;
+
+      const giftOpened = localStorage.getItem('myvisuals_gift_opened') === '1';
+      const roll = Math.random() * 100;
+      let winIndex = 1;
+
+      if (!giftOpened && roll < 4.99) {
+        winIndex = 0;
+      } else if (roll >= 4.99 && roll < 14.99) {
+        winIndex = 2;
+      } else if (roll >= 14.99 && roll < 44.99) {
+        winIndex = 4;
+      } else if (roll >= 44.99 && roll < 45.00) {
+        winIndex = 5;
+      } else if (roll >= 45.00 && roll < 48.21) {
+        winIndex = 3;
+      } else {
+        winIndex = 1;
+      }
+
+      const step = (Math.PI * 2) / wheelSlices.length;
+      const targetSliceCenter = winIndex * step + step / 2;
+      const stopAngle = (Math.PI * 1.5) - targetSliceCenter + (Math.PI * 2 * 6);
+      const startAngle = currentWheelAngle;
+      const startTime = performance.now();
+      const duration = 3800;
+
+      function animateSpin(now) {
+        const t = Math.min(1, (now - startTime) / duration);
+        const ease = 1 - Math.pow(1 - t, 4);
+        currentWheelAngle = startAngle + (stopAngle - startAngle) * ease;
+        drawWheel(currentWheelAngle);
+
+        if (t < 1) {
+          requestAnimationFrame(animateSpin);
+        } else {
+          localStorage.setItem('myvisuals_wheel_spun', '1');
+          const prize = wheelSlices[winIndex];
+          let resText = '';
+          if (prize.type === 'disc') {
+            const cur = parseInt(localStorage.getItem('myvisuals_discount') || '0');
+            if (prize.val > cur) localStorage.setItem('myvisuals_discount', String(prize.val));
+            applyDiscountUI();
+            resText = `🎉 Выпала ${prize.label}!`;
+          } else if (prize.type === 'full') {
+            localStorage.setItem('myvisuals_won_full', '1');
+            applyDiscountUI();
+            resText = '🔥 ДЖЕКПОТ! Полная версия доступна бесплатно!';
+          } else {
+            resText = '❄️ В этот раз пусто!';
+          }
+          localStorage.setItem('myvisuals_wheel_result', resText);
+          document.getElementById('wheelRes').innerText = resText;
+          btn.innerText = 'Использовано';
+        }
+      }
+      requestAnimationFrame(animateSpin);
+    }
+    // --- 3. ЖЕЛЕЗНАЯ ЛОПАТА БЕЗ ЗАДЕРЖКИ + КОЛЛИЗИЯ С ПОЛОМ + СНЕГ НА СОВКЕ ---
+    let shovelActive = false;
+    let shovelSnowLoad = 0;
+    let shAngle = 0, shAngVel = 0;
+    const shovelEl = document.getElementById('physicsShovel');
+
+    function toggleShovel() {
+      shovelActive = !shovelActive;
+      const btn = document.getElementById('shovelToggle');
+      const lbl = document.getElementById('shovelLabel');
+      if (shovelActive) {
+        btn.classList.add('active');
+        lbl.innerText = 'Убрать лопату';
+        shovelEl.style.display = 'block';
+      } else {
+        btn.classList.remove('active');
+        lbl.innerText = 'Взять железную лопату';
+        shovelEl.style.display = 'none';
+        shovelSnowLoad = 0;
+      }
+    }
+
+    // --- 4. СНЕГ, СУГРОБЫ, СНЕЖКИ И СТРЯХИВАНИЕ ---
     const canvas = document.getElementById('snowCanvas');
     const ctx = canvas.getContext('2d');
     let W = canvas.width = window.innerWidth;
@@ -411,37 +610,24 @@
     });
 
     const flakes = Array.from({ length: 165 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: 1.6 + Math.random() * 2.6,
-      vy: 1.1 + Math.random() * 1.4,
-      vx: (Math.random() - 0.5) * 0.45,
-      phase: Math.random() * Math.PI * 2
+      x: Math.random() * W, y: Math.random() * H,
+      r: 1.6 + Math.random() * 2.6, vy: 1.1 + Math.random() * 1.4,
+      vx: (Math.random() - 0.5) * 0.45, phase: Math.random() * Math.PI * 2
     }));
-
-    const shards = [];
-    const thrownBalls = [];
+    const shards = [], thrownBalls = [];
 
     function spawnBurst(x, y, color, count) {
       for (let i = 0; i < count; i++) {
-        const a = Math.random() * Math.PI * 2;
-        const sp = 2 + Math.random() * 5.5;
-        shards.push({
-          x, y,
-          vx: Math.cos(a) * sp,
-          vy: Math.sin(a) * sp - 2,
-          r: 2 + Math.random() * 2.5,
-          color,
-          life: 1.0
-        });
+        const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5.5;
+        shards.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, r: 2 + Math.random() * 2.5, color, life: 1.0 });
       }
     }
 
-    let isHolding = false, ballRadius = 0, mx = 0, my = 0, velX = 0, velY = 0;
+    let isHolding = false, ballRadius = 0, mx = W / 2, my = H / 2, velX = 0, velY = 0;
     let shakeEnergy = 0, lastDirX = 0;
 
     document.addEventListener('mousedown', (e) => {
-      if (e.target.closest('a, button, .roof-gift')) return;
+      if (e.target.closest('a, button, input, .roof-gift, .wheel-card')) return;
       const circle = document.createElement('div');
       circle.className = 'jump-circle';
       circle.style.left = e.clientX + 'px';
@@ -449,8 +635,10 @@
       document.body.appendChild(circle);
       setTimeout(() => circle.remove(), 750);
 
-      isHolding = true;
-      ballRadius = 6;
+      if (!shovelActive) {
+        isHolding = true;
+        ballRadius = 6;
+      }
       mx = e.clientX;
       my = e.clientY;
     });
@@ -461,6 +649,11 @@
       mx = e.clientX;
       my = e.clientY;
 
+      if (shovelActive) {
+        shAngVel += (-velX * 0.012) + (velY * 0.010);
+        shAngVel = Math.max(-0.22, Math.min(0.22, shAngVel));
+      }
+
       const cx = W / 2, cy = H / 2;
       const rx = ((my - cy) / cy) * -8, ry = ((mx - cx) / cx) * 10;
       gui.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
@@ -468,10 +661,7 @@
       const dirX = Math.sign(velX);
       if (Math.abs(velX) > 22 && dirX !== 0 && dirX !== lastDirX) {
         shakeEnergy += 1;
-        if (shakeEnergy >= 3) {
-          shakeAllSnow();
-          shakeEnergy = 0;
-        }
+        if (shakeEnergy >= 3) { shakeAllSnow(); shakeEnergy = 0; }
       }
       lastDirX = dirX;
     });
@@ -480,36 +670,24 @@
       const gRect = gui.getBoundingClientRect();
       for (let i = 0; i < roofSnowGui.length; i += 8) {
         if (roofSnowGui[i] > 1) {
-          shards.push({
-            x: gRect.left + i, y: gRect.top - roofSnowGui[i],
-            vx: (Math.random() - 0.5) * 4, vy: 1 + Math.random() * 2,
-            r: 2.5, color: '#ffffff', life: 1.0
-          });
+          shards.push({ x: gRect.left + i, y: gRect.top - roofSnowGui[i], vx: (Math.random() - 0.5) * 4, vy: 1 + Math.random() * 2, r: 2.5, color: '#ffffff', life: 1.0 });
         }
       }
-      roofSnowGui.fill(0);
-      roofSnowBuy.fill(0);
-      roofSnowFree.fill(0);
+      roofSnowGui.fill(0); roofSnowBuy.fill(0); roofSnowFree.fill(0);
     }
 
     document.addEventListener('mouseup', () => {
       if (!isHolding) return;
       isHolding = false;
       if (ballRadius >= 7) {
-        thrownBalls.push({
-          x: mx, y: my,
-          vx: Math.max(-25, Math.min(25, velX * 1.35)),
-          vy: Math.max(-25, Math.min(25, velY * 1.35)),
-          r: ballRadius
-        });
+        thrownBalls.push({ x: mx, y: my, vx: Math.max(-25, Math.min(25, velX * 1.35)), vy: Math.max(-25, Math.min(25, velY * 1.35)), r: ballRadius });
       }
       ballRadius = 0;
     });
     function getMaxDriftHeight() {
       const noteRect = document.getElementById('aiNote').getBoundingClientRect();
       const guiRect = gui.getBoundingClientRect();
-      const lowestElem = Math.max(noteRect.bottom, guiRect.bottom);
-      return Math.max(35, H - lowestElem - 10);
+      return Math.max(35, H - Math.max(noteRect.bottom, guiRect.bottom) - 10);
     }
 
     function addSnowToDrift(x, amount) {
@@ -517,10 +695,7 @@
       const ix = Math.floor(Math.max(0, Math.min(W - 1, x)));
       for (let dx = -18; dx <= 18; dx++) {
         const idx = ix + dx;
-        if (idx >= 0 && idx < W) {
-          const factor = Math.cos((dx / 18) * (Math.PI / 2));
-          drift[idx] = Math.min(maxH, drift[idx] + amount * factor);
-        }
+        if (idx >= 0 && idx < W) drift[idx] = Math.min(maxH, drift[idx] + amount * Math.cos((dx / 18) * (Math.PI / 2)));
       }
     }
 
@@ -528,26 +703,33 @@
       const ix = Math.floor(Math.max(0, Math.min(arr.length - 1, relX)));
       for (let dx = -8; dx <= 8; dx++) {
         const idx = ix + dx;
-        if (idx >= 0 && idx < arr.length) {
-          arr[idx] = Math.min(11, arr[idx] + amount * Math.cos((dx / 8) * (Math.PI / 2)));
-        }
+        if (idx >= 0 && idx < arr.length) arr[idx] = Math.min(11, arr[idx] + amount * Math.cos((dx / 8) * (Math.PI / 2)));
       }
     }
 
     function drawRoofSnow(arr, rect, padX) {
       ctx.fillStyle = 'rgba(245, 249, 255, 0.94)';
       ctx.beginPath();
-      const startX = rect.left + padX;
-      const endX = rect.right - padX;
-      const width = Math.max(10, endX - startX);
+      const startX = rect.left + padX, endX = rect.right - padX, width = Math.max(10, endX - startX);
       ctx.moveTo(startX, rect.top + 1);
       for (let x = 0; x <= width; x += 4) {
         const idx = Math.floor((x / width) * (arr.length - 1));
         ctx.lineTo(startX + x, rect.top - arr[idx] + 1);
       }
-      ctx.lineTo(endX, rect.top + 1);
-      ctx.closePath();
-      ctx.fill();
+      ctx.lineTo(endX, rect.top + 1); ctx.closePath(); ctx.fill();
+    }
+
+    function scoopRoofSnow(arr, rect, sx, sy) {
+      if (sx >= rect.left && sx <= rect.right && Math.abs(sy - rect.top) < 28) {
+        const centerIdx = Math.floor(((sx - rect.left) / rect.width) * arr.length);
+        for (let dx = -18; dx <= 18; dx++) {
+          const idx = centerIdx + dx;
+          if (idx >= 0 && idx < arr.length && arr[idx] > 0.5) {
+            shovelSnowLoad = Math.min(22, shovelSnowLoad + arr[idx] * 0.25);
+            arr[idx] = 0;
+          }
+        }
+      }
     }
 
     function loop() {
@@ -558,23 +740,73 @@
       const bRect = buyBtn.getBoundingClientRect();
       const fRect = freeBtn.getBoundingClientRect();
 
+      if (shovelActive) {
+        shAngVel += -shAngle * 0.14;
+        shAngVel *= 0.84;
+        shAngle = Math.max(-1.35, Math.min(1.35, shAngle + shAngVel));
+
+        let gripX = mx - 12;
+        let gripY = my + 6;
+
+        const floorY = H - 8;
+        if (gripY > floorY) {
+          gripY = floorY;
+          shAngle = -0.78;
+          shAngVel = 0;
+        }
+
+        const baseAngle = shAngle - Math.PI * 0.75;
+        const bladeX = gripX + Math.cos(baseAngle) * 28;
+        const bladeY = gripY + Math.sin(baseAngle) * 28;
+
+        shovelEl.style.left = (gripX - 9) + 'px';
+        shovelEl.style.top = (gripY - 35) + 'px';
+        shovelEl.style.transform = `rotate(${shAngle}rad)`;
+
+        const ix = Math.floor(Math.max(0, Math.min(W - 1, bladeX)));
+        if (bladeY >= H - drift[ix] - 16 && drift[ix] > 1) {
+          for (let dx = -22; dx <= 22; dx++) {
+            if (ix + dx >= 0 && ix + dx < W && drift[ix + dx] > 0.5) {
+              shovelSnowLoad = Math.min(22, shovelSnowLoad + 0.14);
+              drift[ix + dx] = Math.max(0, drift[ix + dx] - 1.8);
+            }
+          }
+        }
+        scoopRoofSnow(roofSnowBuy, bRect, bladeX, bladeY);
+        scoopRoofSnow(roofSnowFree, fRect, bladeX, bladeY);
+        scoopRoofSnow(roofSnowGui, gRect, bladeX, bladeY);
+
+        if (shovelSnowLoad > 1) {
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowColor = 'rgba(180, 210, 255, 0.7)';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(bladeX, bladeY - 2, shovelSnowLoad * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        }
+
+        if (bladeX <= 28 && shovelSnowLoad > 1) {
+          for (let i = 0; i < 18; i++) {
+            shards.push({
+              x: 8, y: bladeY,
+              vx: 2 + Math.random() * 5, vy: (Math.random() - 0.5) * 6,
+              r: 2.2, color: '#ffffff', life: 0.7, vanish: true
+            });
+          }
+          shovelSnowLoad = 0;
+        }
+      }
+
       ctx.fillStyle = 'rgba(255, 255, 255, 0.88)';
       for (const f of flakes) {
-        f.phase += 0.025;
-        f.x += f.vx + Math.sin(f.phase) * 0.4;
-        f.y += f.vy;
+        f.phase += 0.025; f.x += f.vx + Math.sin(f.phase) * 0.4; f.y += f.vy;
 
         if (isHolding) {
-          const dx = mx - f.x, dy = my - f.y;
-          const dist = Math.hypot(dx, dy);
+          const dx = mx - f.x, dy = my - f.y, dist = Math.hypot(dx, dy);
           if (dist < 140) {
-            f.x += (dx / dist) * 5.0;
-            f.y += (dy / dist) * 5.0;
-            if (dist < ballRadius + 8) {
-              ballRadius = Math.min(24, ballRadius + 0.4);
-              f.y = -10; f.x = Math.random() * W;
-              continue;
-            }
+            f.x += (dx / dist) * 5.0; f.y += (dy / dist) * 5.0;
+            if (dist < ballRadius + 8) { ballRadius = Math.min(24, ballRadius + 0.4); f.y = -10; f.x = Math.random() * W; continue; }
           }
         }
 
@@ -592,17 +824,10 @@
         }
 
         const ix = Math.floor(Math.max(0, Math.min(W - 1, f.x)));
-        if (f.y >= H - drift[ix]) {
-          addSnowToDrift(f.x, 0.55);
-          f.y = -10;
-          f.x = Math.random() * W;
-        }
-        if (f.x < 0) f.x = W;
-        if (f.x > W) f.x = 0;
+        if (f.y >= H - drift[ix]) { addSnowToDrift(f.x, 0.55); f.y = -10; f.x = Math.random() * W; }
+        if (f.x < 0) f.x = W; if (f.x > W) f.x = 0;
 
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
       }
 
       drawRoofSnow(roofSnowGui, gRect, 14);
@@ -616,79 +841,47 @@
           ballRadius = Math.min(24, ballRadius + 0.35);
         }
         ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = 'rgba(180, 210, 255, 0.85)';
-        ctx.shadowBlur = 14;
-        ctx.beginPath();
-        ctx.arc(mx, my, ballRadius, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.shadowColor = 'rgba(180, 210, 255, 0.85)'; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(mx, my, ballRadius, 0, Math.PI * 2); ctx.fill();
         ctx.shadowBlur = 0;
       }
 
       const obstacles = [gRect, bRect, fRect];
       for (let i = thrownBalls.length - 1; i >= 0; i--) {
         const b = thrownBalls[i];
-        b.vy += 0.42;
-        b.x += b.vx;
-        b.y += b.vy;
-
+        b.vy += 0.42; b.x += b.vx; b.y += b.vy;
         let hit = false;
         if (b.x - b.r <= 0 || b.x + b.r >= W || b.y - b.r <= 0) hit = true;
         const ix = Math.floor(Math.max(0, Math.min(W - 1, b.x)));
         if (b.y + b.r >= H - drift[ix]) hit = true;
-
         for (const box of obstacles) {
-          if (b.x > box.left && b.x < box.right && b.y > box.top && b.y < box.bottom) {
-            hit = true;
-            break;
-          }
+          if (b.x > box.left && b.x < box.right && b.y > box.top && b.y < box.bottom) { hit = true; break; }
         }
-
         if (hit) {
           spawnBurst(b.x, b.y, '#ffffff', 24);
-          addSnowToDrift(b.x, b.r * 0.7);
-          thrownBalls.splice(i, 1);
-          continue;
+          if (b.x - b.r > 20) addSnowToDrift(b.x, b.r * 0.7);
+          thrownBalls.splice(i, 1); continue;
         }
-
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
       }
 
       for (let i = shards.length - 1; i >= 0; i--) {
         const s = shards[i];
-        s.vy += 0.25;
-        s.x += s.vx;
-        s.y += s.vy;
-        s.life -= 0.022;
-
+        s.vy += 0.25; s.x += s.vx; s.y += s.vy; s.life -= 0.025;
         const ix = Math.floor(Math.max(0, Math.min(W - 1, s.x)));
-        if (s.y >= H - drift[ix]) {
+        if (!s.vanish && s.y >= H - drift[ix]) {
           if (s.color === '#ffffff') addSnowToDrift(s.x, 0.3);
-          shards.splice(i, 1);
-          continue;
+          shards.splice(i, 1); continue;
         }
         if (s.life <= 0) { shards.splice(i, 1); continue; }
-
-        ctx.globalAlpha = Math.max(0, s.life);
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.globalAlpha = 1.0;
+        ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1.0;
       }
 
       ctx.fillStyle = 'rgba(240, 245, 255, 0.94)';
-      ctx.beginPath();
-      ctx.moveTo(0, H);
-      for (let x = 0; x < W; x += 6) {
-        ctx.lineTo(x, H - drift[x]);
-      }
-      ctx.lineTo(W, H);
-      ctx.closePath();
-      ctx.fill();
-
+      ctx.beginPath(); ctx.moveTo(0, H);
+      for (let x = 0; x < W; x += 6) ctx.lineTo(x, H - drift[x]);
+      ctx.lineTo(W, H); ctx.closePath(); ctx.fill();
       requestAnimationFrame(loop);
     }
     loop();
